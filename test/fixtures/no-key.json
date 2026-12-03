@@ -1,0 +1,10 @@
+{
+	"type": "https://tools.ietf.org/html/rfc9110#section-15.5.2",
+	"title": "API key missing",
+	"status": 401,
+	"detail": "Send your API key in the X-Api-Key header.",
+	"instance": "/v1/usage",
+	"code": "ApiKeyMissing",
+	"traceId": "00-00000000000000000000000000000001-0000000000000001-00",
+	"requestId": "0HNTEST:00000001"
+}

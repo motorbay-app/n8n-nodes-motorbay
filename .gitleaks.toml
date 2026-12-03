@@ -1,0 +1,11 @@
+# gitleaks: the default rules, and one exception.
+[extend]
+useDefault = true
+
+# The fake key the tests, the fake API and the e2e credential use. It
+# opens only test/fake-api.js and test/e2e/serve-fake-api.js. A real
+# Motorbay key anywhere is still a finding.
+[[allowlists]]
+description = "the tests' fake key"
+regexTarget = "match"
+regexes = ['''mbk_test_n8n_valid_key_0001''']

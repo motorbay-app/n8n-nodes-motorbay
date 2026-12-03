@@ -1,0 +1,26 @@
+{
+	"vehicleId": "9000000000000001",
+	"registrationNumber": "AB12345",
+	"vin": "WMB00000000000001",
+	"checkedOn": "2026-10-16",
+	"flags": [],
+	"status": "registered",
+	"statusUpdatedAt": "2026-09-07T07:01:30Z",
+	"registrationStatus": "registered",
+	"registrationStatusUpdatedAt": "2026-09-07T07:01:30Z",
+	"firstRegisteredOn": "2025-03-21",
+	"registrationNumberExpiresOn": null,
+	"hasTrafficDamage": false,
+	"blocks": [],
+	"hasRestampedVin": false,
+	"vinRestampedAt": null,
+	"activeLeasingPeriod": null,
+	"latestInspection": {
+		"type": "customs",
+		"inspectedOn": "2026-09-02",
+		"result": "approved",
+		"status": "active",
+		"statusUpdatedOn": "2026-09-02",
+		"odometerReading": null
+	}
+}

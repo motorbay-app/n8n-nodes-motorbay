@@ -1,0 +1,85 @@
+{
+	"id": "9000000000000001",
+	"registrationNumber": "AB12345",
+	"registrationNumberExpiresOn": null,
+	"registrationStatus": "registered",
+	"registrationStatusUpdatedAt": "2026-09-07T07:01:30Z",
+	"registrationNumberClaimValidFromOn": null,
+	"registrationNumberClaimValidUntilOn": null,
+	"firstRegisteredOn": "2025-03-21",
+	"creationSource": "inspection",
+	"status": "registered",
+	"statusUpdatedAt": "2026-09-07T07:01:30Z",
+	"commissionedOn": null,
+	"vin": "WMB00000000000001",
+	"kindId": "1",
+	"kind": {
+		"id": "1",
+		"name": "Personbil",
+		"originalName": "Personbil"
+	},
+	"makeId": "10193",
+	"make": {
+		"id": "10193",
+		"name": "OPEL",
+		"originalName": "OPEL"
+	},
+	"modelId": "70018467",
+	"model": {
+		"id": "70018467",
+		"name": "Mokka E",
+		"originalName": "Mokka E"
+	},
+	"variantId": "7000092253",
+	"variant": {
+		"id": "7000092253",
+		"name": "115KW",
+		"originalName": "115KW"
+	},
+	"designationTypeId": "69999999990118652",
+	"designationType": {
+		"id": "69999999990118652",
+		"name": "U",
+		"originalName": "U"
+	},
+	"colorId": "9",
+	"color": {
+		"id": "9",
+		"name": "Blå",
+		"originalName": "Blå"
+	},
+	"emissionStandardId": null,
+	"emissionStandard": null,
+	"primaryUsageId": "1",
+	"primaryUsage": {
+		"id": "1",
+		"name": "Privat personkørsel",
+		"originalName": "Privat personkørsel"
+	},
+	"check": {
+		"vehicleId": "9000000000000001",
+		"registrationNumber": "AB12345",
+		"vin": "WMB00000000000001",
+		"checkedOn": "2026-10-16",
+		"flags": [],
+		"status": "registered",
+		"statusUpdatedAt": "2026-09-07T07:01:30Z",
+		"registrationStatus": "registered",
+		"registrationStatusUpdatedAt": "2026-09-07T07:01:30Z",
+		"firstRegisteredOn": "2025-03-21",
+		"registrationNumberExpiresOn": null,
+		"hasTrafficDamage": false,
+		"blocks": [],
+		"hasRestampedVin": false,
+		"vinRestampedAt": null,
+		"activeLeasingPeriod": null,
+		"latestInspection": {
+			"type": "customs",
+			"inspectedOn": "2026-09-02",
+			"result": "approved",
+			"status": "active",
+			"statusUpdatedOn": "2026-09-02",
+			"odometerReading": null
+		}
+	}
+}

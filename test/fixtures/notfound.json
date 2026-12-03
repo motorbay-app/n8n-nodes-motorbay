@@ -1,0 +1,9 @@
+{
+	"type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+	"title": "Vehicle not found",
+	"status": 404,
+	"instance": "/v1/vehicles/lookup/ZZ99999",
+	"traceId": "00-00000000000000000000000000000001-0000000000000001-00",
+	"requestId": "0HNTEST:00000001",
+	"code": "VehicleNotFound"
+}

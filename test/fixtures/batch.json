@@ -1,0 +1,84 @@
+{
+	"results": [
+		{
+			"plate": "AB12345",
+			"normalizedPlate": "AB12345",
+			"found": true,
+			"vehicle": {
+				"id": "9000000000000001",
+				"registrationNumber": "AB12345",
+				"registrationNumberExpiresOn": null,
+				"registrationStatus": "registered",
+				"registrationStatusUpdatedAt": "2026-09-07T07:01:30Z",
+				"registrationNumberClaimValidFromOn": null,
+				"registrationNumberClaimValidUntilOn": null,
+				"firstRegisteredOn": "2025-03-21",
+				"creationSource": "inspection",
+				"status": "registered",
+				"statusUpdatedAt": "2026-09-07T07:01:30Z",
+				"commissionedOn": null,
+				"vin": "WMB00000000000001",
+				"kindId": "1",
+				"kind": {
+					"id": "1",
+					"name": "Personbil",
+					"originalName": "Personbil"
+				},
+				"makeId": "10193",
+				"make": {
+					"id": "10193",
+					"name": "OPEL",
+					"originalName": "OPEL"
+				},
+				"modelId": "70018467",
+				"model": {
+					"id": "70018467",
+					"name": "Mokka E",
+					"originalName": "Mokka E"
+				},
+				"variantId": "7000092253",
+				"variant": {
+					"id": "7000092253",
+					"name": "115KW",
+					"originalName": "115KW"
+				},
+				"designationTypeId": "69999999990118652",
+				"designationType": {
+					"id": "69999999990118652",
+					"name": "U",
+					"originalName": "U"
+				},
+				"colorId": "9",
+				"color": {
+					"id": "9",
+					"name": "Blå",
+					"originalName": "Blå"
+				},
+				"emissionStandardId": null,
+				"emissionStandard": null,
+				"primaryUsageId": "1",
+				"primaryUsage": {
+					"id": "1",
+					"name": "Privat personkørsel",
+					"originalName": "Privat personkørsel"
+				}
+			}
+		},
+		{
+			"plate": "ZZ99999",
+			"normalizedPlate": "ZZ99999",
+			"found": false,
+			"error": {
+				"code": "VehicleNotFound"
+			}
+		},
+		{
+			"plate": "not a plate!",
+			"found": false,
+			"error": {
+				"code": "InvalidPlate",
+				"message": "plate must be 1 to 10 characters from A-Z, 0-9, Æ, Ø and Å. Case, spaces and hyphens are ignored."
+			}
+		}
+	]
+}

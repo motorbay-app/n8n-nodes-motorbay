@@ -1,0 +1,34 @@
+{
+  "source": "https://api.motorbay.app/openapi/v1.json",
+  "sourceSha256": "4267fa642aaf4e585ae19542aa6df79a8143970120f9c32b0a17e4c156645080",
+  "paths": [
+    "GET /v1/vehicles/lookup/{plateOrVin}",
+    "GET /v1/vehicles/plate/{plate}/check",
+    "GET /v1/vehicles/vin/{vin}/check",
+    "POST /v1/vehicles/plates",
+    "GET /v1/usage"
+  ],
+  "lookupInclude": [
+    "technicalDetails",
+    "engine",
+    "environmentalInformation",
+    "inspection",
+    "fuelTypes",
+    "equipment",
+    "secondaryUsages",
+    "blockingReasons",
+    "permits",
+    "leasingPeriods",
+    "check",
+    "calculated",
+    "history",
+    "type",
+    "all"
+  ],
+  "checkSeverities": [
+    "high",
+    "medium",
+    "info"
+  ],
+  "maxPlates": 500
+}

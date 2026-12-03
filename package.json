@@ -1,0 +1,56 @@
+{
+	"name": "@motorbay/n8n-nodes-motorbay",
+	"version": "0.1.0",
+	"description": "n8n node for Motorbay: look up Danish vehicles by plate or VIN, check them for flags, and look up many plates at once.",
+	"license": "MIT",
+	"homepage": "https://motorbay.app",
+	"keywords": [
+		"n8n-community-node-package",
+		"motorbay",
+		"vehicle",
+		"denmark",
+		"license plate",
+		"vin"
+	],
+	"author": {
+		"name": "Motorbay",
+		"email": "support@motorbay.app"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/motorbay-app/n8n-nodes-motorbay.git"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"typecheck": "tsc --noEmit",
+		"test": "n8n-node build && node --test test/*.test.js",
+		"sabotage": "node scripts/sabotage.mjs",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease"
+	},
+	"files": [
+		"dist"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/MotorbayApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/Motorbay/Motorbay.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "1.5.0",
+		"eslint": "9.29.0",
+		"n8n-workflow": "3.5.0",
+		"prettier": "3.6.2",
+		"typescript": "5.9.2"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}

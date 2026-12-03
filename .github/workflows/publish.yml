@@ -1,0 +1,108 @@
+name: Publish
+
+# Publishes @motorbay/n8n-nodes-motorbay to npm when a version tag is
+# pushed, with an npm provenance statement: n8n verifies community nodes
+# only when they were published from GitHub Actions with provenance.
+#
+# No npm token exists. npm's trusted publisher for this package names this
+# repository, this file (publish.yml) and the environment npm, so renaming
+# the file stops publishing. The publish job runs in the environment npm,
+# whose required reviewer approves each publish: a tag push alone can't
+# get npm's token. A maintainer pushes the tag, from a main commit whose
+# CI is green. The job refuses a tag that isn't the package.json version
+# or isn't on main.
+#
+# Two jobs: build runs every check and packs the tarball with no token of
+# any kind. publish is the only job with id-token: write, and it installs
+# and runs nothing: it publishes build's tarball as it is.
+#
+# The first version must exist on npm before a trusted publisher can be
+# added to it (README, Publishing).
+
+on:
+  push:
+    tags: ["[0-9]+.[0-9]+.[0-9]+"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    outputs:
+      sha256: ${{ steps.pack.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          # A release never restores a cache.
+          package-manager-cache: false
+      - uses: ./.github/actions/safe-chain
+      - name: The tag is this version, on main
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version=$(node -p "require('./package.json').version")
+          [ "$TAG" = "$version" ] || { echo "tag $TAG is not package.json's $version"; exit 1; }
+          git fetch --no-tags origin main
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main || { echo "$GITHUB_SHA is not on main"; exit 1; }
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: bash test/e2e/run.sh
+      - name: Pack
+        id: pack
+        run: |
+          npm pack --ignore-scripts
+          tgz=$(ls ./*.tgz)
+          [ "$(echo "$tgz" | wc -l)" = 1 ] || { echo "expected one tarball, got: $tgz"; exit 1; }
+          tar -tzf "$tgz" | sort
+          sha=$(sha256sum "$tgz" | cut -c1-64)
+          echo "sha256 $sha  $tgz"
+          echo "sha256=$sha" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: package
+          path: ./*.tgz
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    # Waits for the environment's required reviewer (README, Publishing).
+    environment: npm
+    permissions:
+      contents: read
+      # Only for npm's OIDC exchange and the provenance statement.
+      id-token: write
+    steps:
+      # npm 11.5.1 or later does trusted publishing. Node 24 ships it.
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: package
+      # Exactly the tarball build checked, and nothing else.
+      - name: The tarball
+        env:
+          SHA256: ${{ needs.build.outputs.sha256 }}
+        run: |
+          [ "$(ls -A)" = "$(ls ./*.tgz | sed 's|^\./||')" ] || { echo "unexpected files:"; ls -A; exit 1; }
+          echo "$SHA256  $(ls ./*.tgz)" | sha256sum --check --strict
+      # A tarball publishes as it is: no lifecycle script runs (checked
+      # with npm publish --dry-run, 3 Dec 2026).
+      - run: npm publish ./*.tgz --provenance --access public

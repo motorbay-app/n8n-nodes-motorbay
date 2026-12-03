@@ -1,0 +1,38 @@
+name: Install safe-chain
+description: >-
+  Puts Aikido safe-chain in front of npm, npx, pnpm and yarn for the rest of
+  the job. Every package they download is checked against Aikido's malware
+  feed, and versions younger than 48 hours are held back. Run it after
+  setup-node and before the first npm command.
+
+# The installer is pinned by version and checked against its SHA-256 before it
+# runs, like gitleaks. The installer in turn checks the binary's SHA-256. To
+# bump it, take both values from the README of the release on
+# https://github.com/AikidoSec/safe-chain/releases and change both in the
+# same commit.
+
+runs:
+  using: composite
+  steps:
+    - name: Install safe-chain 1.5.25
+      shell: bash
+      run: |
+        installer="$RUNNER_TEMP/install-safe-chain.sh"
+        # GitHub's release downloads have given 504 for minutes at a time:
+        # retry on any error, 10 s apart, each try at most 60 s and all of
+        # them 300 s, so a server that drips can't hold the job. A failed curl
+        # stops the step (bash -e), so a partial file is never checked or run.
+        # The SHA-256 decides what runs.
+        curl -fsSL --retry 5 --retry-delay 10 --retry-all-errors --max-time 60 --retry-max-time 300 https://github.com/AikidoSec/safe-chain/releases/download/1.5.25/install-safe-chain.sh -o "$installer"
+        echo "83069f6db4215cccf6a26bdd6e65a5c2366b9d24322b2d5d2862d47385e56682  $installer" | sha256sum -c -
+        sh "$installer" --ci
+        rm "$installer"
+
+    # --ci writes shims for npm, npx, pnpm and yarn to ~/.safe-chain/shims and
+    # adds that to GITHUB_PATH, so they apply from the next step on.
+    - name: Check that npm goes through safe-chain
+      shell: bash
+      run: |
+        command -v npm | grep -q '/.safe-chain/shims/npm$' \
+          || { echo "npm is $(command -v npm), not the safe-chain shim"; exit 1; }
+        npm safe-chain-verify

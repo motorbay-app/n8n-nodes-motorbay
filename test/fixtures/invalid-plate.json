@@ -1,0 +1,14 @@
+{
+	"type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+	"title": "The request is not valid",
+	"status": 400,
+	"instance": "/v1/vehicles/lookup/AB!!",
+	"errors": {
+		"RegistrationNumberInvalid": [
+			"plate must be 1 to 10 characters from A-Z, 0-9, Æ, Ø and Å. Case, spaces and hyphens are ignored."
+		]
+	},
+	"traceId": "00-00000000000000000000000000000001-0000000000000001-00",
+	"requestId": "0HNTEST:00000001",
+	"code": "ValidationFailed"
+}

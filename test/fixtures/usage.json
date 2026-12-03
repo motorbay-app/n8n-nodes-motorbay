@@ -1,0 +1,11 @@
+{
+	"periodStart": "2026-10-01",
+	"periodResetsOn": "2026-11-01",
+	"requests": 1234,
+	"includedRequests": 5000,
+	"hardLimit": null,
+	"remaining": null,
+	"planName": "Starter",
+	"planType": "starter",
+	"keyRequests": 321
+}

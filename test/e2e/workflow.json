@@ -1,0 +1,162 @@
+{
+  "id": "mbe2ewf000000001",
+  "name": "Motorbay node e2e",
+  "nodes": [
+    {
+      "parameters": {},
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "00000000-0000-4000-8000-000000000001"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "plateOrVin": "AB12345",
+        "include": [
+          "engine",
+          "inspection"
+        ]
+      },
+      "name": "Get",
+      "type": "CUSTOM.motorbay",
+      "typeVersion": 1,
+      "position": [
+        300,
+        0
+      ],
+      "id": "00000000-0000-4000-8000-000000000010",
+      "credentials": {
+        "motorbayApi": {
+          "id": "mbe2ecred0000001",
+          "name": "Motorbay e2e (fake API)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "check",
+        "plateOrVin": "WMB00000000000001"
+      },
+      "name": "Check",
+      "type": "CUSTOM.motorbay",
+      "typeVersion": 1,
+      "position": [
+        300,
+        100
+      ],
+      "id": "00000000-0000-4000-8000-000000000011",
+      "credentials": {
+        "motorbayApi": {
+          "id": "mbe2ecred0000001",
+          "name": "Motorbay e2e (fake API)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getManyByPlates",
+        "plates": "AB12345, zz 99-999\nnot a plate!"
+      },
+      "name": "Many",
+      "type": "CUSTOM.motorbay",
+      "typeVersion": 1,
+      "position": [
+        300,
+        200
+      ],
+      "id": "00000000-0000-4000-8000-000000000012",
+      "credentials": {
+        "motorbayApi": {
+          "id": "mbe2ecred0000001",
+          "name": "Motorbay e2e (fake API)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "plateOrVin": "AB1/2345",
+        "include": []
+      },
+      "name": "Refused",
+      "type": "CUSTOM.motorbay",
+      "typeVersion": 1,
+      "position": [
+        300,
+        300
+      ],
+      "id": "00000000-0000-4000-8000-000000000013",
+      "credentials": {
+        "motorbayApi": {
+          "id": "mbe2ecred0000001",
+          "name": "Motorbay e2e (fake API)"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "plateOrVin": "ZZ99999",
+        "include": []
+      },
+      "name": "NotFound",
+      "type": "CUSTOM.motorbay",
+      "typeVersion": 1,
+      "position": [
+        300,
+        400
+      ],
+      "id": "00000000-0000-4000-8000-000000000014",
+      "credentials": {
+        "motorbayApi": {
+          "id": "mbe2ecred0000001",
+          "name": "Motorbay e2e (fake API)"
+        }
+      },
+      "onError": "continueRegularOutput"
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Get",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Check",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Many",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Refused",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "NotFound",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
