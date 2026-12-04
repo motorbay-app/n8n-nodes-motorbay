@@ -2,7 +2,7 @@
 // sent as User-Agent and the parts a lookup can include. contract.json in
 // the repo root is the checked copy of the API's contract these come from.
 
-export const VERSION = '0.1.0';
+export const VERSION = '0.1.1';
 
 export const USER_AGENT = `motorbay-n8n/${VERSION}`;
 
