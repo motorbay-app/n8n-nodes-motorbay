@@ -4,11 +4,11 @@ An [n8n](https://n8n.io) community node for the [Motorbay API](https://app.motor
 
 The data comes from Motorstyrelsen's public weekly extract of the Danish Motor Register (DMR) and is updated weekly. Motorbay is not affiliated with Motorstyrelsen, and the data is provided as-is. It holds no owner or keeper information.
 
-**Status: not on npm yet.** Version 0.1.0 is built and tested here.
+**Status:** on npm as `@motorbay/n8n-nodes-motorbay`.
 
 ## Install
 
-In n8n: **Settings**, **Community Nodes**, **Install**, then `@motorbay/n8n-nodes-motorbay`. Self-hosted n8n can install it from npm once it is published. n8n Cloud offers only community nodes n8n has verified.
+In n8n: **Settings**, **Community Nodes**, **Install**, then `@motorbay/n8n-nodes-motorbay`. Self-hosted n8n installs it from npm. n8n Cloud offers only community nodes n8n has verified.
 
 ## Credentials
 

@@ -1,6 +1,6 @@
 {
 	"name": "@motorbay/n8n-nodes-motorbay",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "n8n node for Motorbay: look up Danish vehicles by plate or VIN, check them for flags, and look up many plates at once.",
 	"license": "MIT",
 	"homepage": "https://motorbay.app",
