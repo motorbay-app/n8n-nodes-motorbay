@@ -47,6 +47,8 @@ const MUTANTS = [
 	['contract: a severity unknown', SHARED, "SEVERITY_ORDER = ['high', 'medium', 'info']", "SEVERITY_ORDER = ['high', 'medium']", /the check summary knows every severity/],
 	['contract: batch limit drifts', SHARED, 'export const MAX_PLATES = 500;', 'export const MAX_PLATES = 400;', /many plates takes the API batch limit/],
 	['contract: User-Agent version stale', SHARED, "export const VERSION = '0.1.0';", "export const VERSION = '0.0.9';", /the User-Agent carries the package version/],
+	['package: the build cache shipped', 'package.json', ',\n\t\t"!dist/tsconfig.tsbuildinfo"', '', /the package holds the built node without tsconfig.tsbuildinfo/],
+	['package: dist left out', 'package.json', '\t\t"dist",\n', '', /the package holds the built node without tsconfig.tsbuildinfo/],
 ];
 const PROBE = ['no-op probe', NODE, '// One request to the Motorbay API with the credential', '// A request to the Motorbay API with the credential'];
 
@@ -54,7 +56,7 @@ function run(file, from, to) {
 	const src = readFileSync(join(ROOT, file), 'utf8');
 	if (src.split(from).length !== 2) throw new Error(`anchor not found once in ${file}: ${from}`);
 	const dir = mkdtempSync(join(tmpdir(), 'n8n-sab-'));
-	for (const p of ['package.json', 'tsconfig.json', 'contract.json', 'nodes', 'credentials', 'test']) {
+	for (const p of ['package.json', 'tsconfig.json', 'contract.json', 'nodes', 'credentials', 'test', 'LICENSE', 'README.md']) {
 		cpSync(join(ROOT, p), join(dir, p), { recursive: true });
 	}
 	symlinkSync(join(ROOT, 'node_modules'), join(dir, 'node_modules'));
