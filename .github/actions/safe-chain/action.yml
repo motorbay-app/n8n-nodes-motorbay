@@ -14,7 +14,7 @@ description: >-
 runs:
   using: composite
   steps:
-    - name: Install safe-chain 1.5.25
+    - name: Install safe-chain 1.5.31
       shell: bash
       run: |
         installer="$RUNNER_TEMP/install-safe-chain.sh"
@@ -23,8 +23,8 @@ runs:
         # them 300 s, so a server that drips can't hold the job. A failed curl
         # stops the step (bash -e), so a partial file is never checked or run.
         # The SHA-256 decides what runs.
-        curl -fsSL --retry 5 --retry-delay 10 --retry-all-errors --max-time 60 --retry-max-time 300 https://github.com/AikidoSec/safe-chain/releases/download/1.5.25/install-safe-chain.sh -o "$installer"
-        echo "83069f6db4215cccf6a26bdd6e65a5c2366b9d24322b2d5d2862d47385e56682  $installer" | sha256sum -c -
+        curl -fsSL --retry 5 --retry-delay 10 --retry-all-errors --max-time 60 --retry-max-time 300 https://github.com/AikidoSec/safe-chain/releases/download/1.5.31/install-safe-chain.sh -o "$installer"
+        echo "ab26b19f236e475fcde7d0c5ece39d981061c46babd02a31eb20ad016c86fb0b  $installer" | sha256sum -c -
         sh "$installer" --ci
         rm "$installer"
 
