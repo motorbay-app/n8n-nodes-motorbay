@@ -45,7 +45,7 @@
 		]
 	},
 	"devDependencies": {
-		"@n8n/node-cli": "1.5.0",
+		"@n8n/node-cli": "1.7.3",
 		"eslint": "9.29.0",
 		"n8n-workflow": "3.5.0",
 		"prettier": "3.6.2",
